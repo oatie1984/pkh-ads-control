@@ -723,7 +723,7 @@
       });
       const cmsg = msgs > 0 ? spend / msgs : null;
       const d2Rate = msgs > 0 ? (d2 / msgs) * 100 : 0;
-      const pLabel = selectedPeriod === "today" ? "วันนี้ (18 ธ.ค.)" : selectedPeriod === "d7" ? "7 วันล่าสุด" : "30 วันล่าสุด";
+      const pLabel = selectedPeriod === "today" ? "วันนี้ (19 ธ.ค.)" : selectedPeriod === "d7" ? "7 วันล่าสุด" : "30 วันล่าสุด";
 
       const cards = [
         { label: `ยอดใช้งบ (${pLabel})`, val: `${fmt(spend, 0)} บ.`, sub: `งบตั้งไว้ที่เปิดอยู่ ${fmt(activeBudget, 0)} บ./วัน (${activeCount} แคมเปญ)` },
