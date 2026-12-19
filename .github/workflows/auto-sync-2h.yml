@@ -1,0 +1,38 @@
+name: Auto-Sync Meta Ads Every 2 Hours
+
+on:
+  schedule:
+    - cron: '0 */2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-meta-ads:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Fetch live Meta Ads data and update index.html
+        env:
+          META_ACCESS_TOKEN: ${{ secrets.META_ACCESS_TOKEN }}
+        run: python3 scripts/update_pages_from_meta.py
+
+      - name: Commit and push updated dashboard
+        run: |
+          if [ -n "$(git status --porcelain index.html)" ]; then
+            git config user.name "pkh-auto-sync[bot]"
+            git config user.email "pkh-auto-sync@users.noreply.github.com"
+            git add index.html
+            git commit -m "Auto-sync Meta Ads ($(TZ=Asia/Bangkok date '+%Y-%m-%d %H:%M') BKK)"
+            git push
+          else
+            echo "No changes to push."
+          fi
