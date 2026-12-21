@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "pkh-meta-ads-vercel": {
+      "url": "https://YOUR-PROJECT.vercel.app/api/mcp",
+      "headers": {
+        "Authorization": "Bearer REPLACE_WITH_YOUR_MCP_API_KEY"
+      }
+    },
+    "meta-ads-official": {
+      "url": "https://mcp.facebook.com/ads"
+    },
+    "pkh-meta-ads-local": {
+      "command": "python3",
+      "args": [
+        "/ABSOLUTE/PATH/TO/pkh-ads-control/mcp/meta_ads_mcp_server.py"
+      ],
+      "env": {
+        "META_ACCESS_TOKEN": "REPLACE_WITH_YOUR_META_ACCESS_TOKEN",
+        "META_API_VERSION": "v21.0",
+        "META_MCP_ALLOW_WRITE": "false",
+        "META_MCP_MAX_DAILY_BUDGET_THB": "2500"
+      }
+    }
+  }
+}
